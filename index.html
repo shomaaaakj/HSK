@@ -157,7 +157,7 @@
   .deck-body{
     flex:1; min-height:220px; overflow-y:auto; -webkit-overflow-scrolling:touch;
     display:flex; flex-direction:column; align-items:center; justify-content:safe center;
-    padding:24px 20px; text-align:center; cursor:pointer;
+    padding:16px 18px; text-align:center; cursor:pointer;
   }
   .deck-tianzige{
     width:76px; height:76px; margin:0 auto 14px; position:relative;
@@ -168,8 +168,22 @@
     display:flex; align-items:center; justify-content:center;
   }
   .deck-tianzige span{font-family:'Noto Serif SC',serif; font-weight:700; font-size:36px; color:var(--ink);}
-  .deck-hanzi{font-family:'Noto Serif SC',serif; font-weight:700; font-size:22px; margin-bottom:4px;}
-  .deck-py{font-size:14px; color:var(--jade-deep); font-weight:600; margin-bottom:14px;}
+  .tzg-row{display:flex; justify-content:center; gap:6px; margin:0 auto 8px;}
+  .tzg-row .deck-tianzige{width:62px; height:62px; margin:0;}
+  .tzg-row .deck-tianzige span{font-size:32px;}
+  .tzg-n3 .deck-tianzige, .tzg-n4 .deck-tianzige{width:52px; height:52px;}
+  .tzg-n3 .deck-tianzige span, .tzg-n4 .deck-tianzige span{font-size:27px;}
+  .deck-hanzi{display:none;}
+  .deck-py{font-size:14px; color:var(--jade-deep); font-weight:600; margin-bottom:6px;}
+  .card-ex{background:rgba(63,107,91,0.06); border-radius:8px; padding:8px 10px; margin:0 0 8px; text-align:left;}
+  .card-ex-line{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .card-ex-cn{font-family:'Noto Serif SC',serif; font-size:16px; color:var(--ink); line-height:1.45;}
+  .card-ex-cn .ex-hl{color:var(--seal);}
+  .deck-card .card-ex-speak{width:28px; height:28px; min-width:28px; padding:0; margin:0; flex-shrink:0; font-size:10px;}
+  .card-ex-py{font-size:11.5px; color:var(--jade-deep); margin-top:1px; line-height:1.4;}
+  .card-ex-jp{font-size:12px; color:var(--ink-soft); margin-top:3px; line-height:1.45;}
+  .card-ex-actions{display:flex; gap:14px; margin-top:3px;}
+  .card-ex-btn{border:none; background:none; padding:2px 0; font-family:inherit; font-size:11.5px; font-weight:700; color:var(--jade-deep); text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
   .prog-audio-icon{font-size:34px; margin:14px 0 18px; opacity:.85;}
   .prog-hint{font-size:12px; color:var(--ink-soft); opacity:.6; margin-top:10px;}
   .deck-src{font-size:10.5px; color:var(--gold); margin-bottom:6px;}
@@ -177,14 +191,14 @@
     width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line); background:rgba(255,255,255,0.5);
     color:var(--jade-deep); font-size:13px; cursor:pointer; margin:0 auto 6px;
   }
-  .deck-meaning-area{display:none; width:100%; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);}
+  .deck-meaning-area{display:none; width:100%; margin-top:8px; padding-top:10px; border-top:1px dashed var(--line);}
   .deck-card[data-stage="revealed"] .deck-meaning-area, .deck-card[data-stage="answered"] .deck-meaning-area{display:block;}
-  .deck-meaning-area .meaning{font-family:'Noto Serif SC',serif; font-weight:700; font-size:18px; margin-bottom:10px;}
-  .deck-meaning-area dl{margin:0; font-size:12px; color:var(--ink-soft); line-height:1.85; text-align:left;}
+  .deck-meaning-area .meaning{font-family:'Noto Serif SC',serif; font-weight:700; font-size:18px; margin-bottom:8px;}
+  .deck-meaning-area dl{margin:0; font-size:12px; color:var(--ink-soft); line-height:1.6; text-align:left;}
   .deck-meaning-area dt{font-weight:700; color:var(--ink); display:inline;}
   .deck-meaning-area dd{display:inline; margin:0 0 0 4px;}
-  .deck-meaning-area .row{margin-bottom:3px;}
-  .deck-meaning-area .mistake{background:rgba(166,58,46,0.07); border-left:2px solid var(--seal); padding:6px 10px; margin-top:10px; border-radius:0 4px 4px 0; text-align:left; font-size:11.5px;}
+  .deck-meaning-area .row{margin-bottom:2px;}
+  .deck-meaning-area .mistake{background:rgba(166,58,46,0.07); border-left:2px solid var(--seal); padding:5px 10px; margin-top:8px; border-radius:0 4px 4px 0; text-align:left; font-size:11.5px;}
 
   .next-sec-btn{
     padding:6px 14px; border-radius:20px;
@@ -194,7 +208,7 @@
   .next-sec-btn:active{background:rgba(63,107,91,0.1);}
   .deck-footer{display:flex; border-top:1px solid var(--line); flex-shrink:0;}
   .deck-foot-btn{
-    flex:1; border:none; background:none; padding:18px 8px; font-family:inherit;
+    flex:1; border:none; background:none; padding:14px 8px; font-family:inherit;
     font-size:15px; font-weight:700; cursor:pointer; transition:background .15s;
   }
   .deck-foot-btn:active{background:rgba(34,32,28,0.06);}
@@ -417,7 +431,7 @@
   <p class="no-voice-note" id="storageNote">⚠ このブラウザでは保存ができないようです(プライベートブラウズ中など)。今回だけは進捗が保存されない可能性があります。</p>
 </main>
 
-<footer>語階HSK ・ 進捗はこのブラウザに保存されます ・ v2026.10.20-review3</footer>
+<footer>語階HSK ・ 進捗はこのブラウザに保存されます ・ v2026.11.30-example1</footer>
 
 <script>
 /* ===================== セクション一覧(骨格) ===================== */
@@ -2430,7 +2444,7 @@ const sectionsData = {
     examples: [
       [1,"我们去超市吧。","wǒmen qù chāoshì ba.","スーパーに行きましょう。"],
       [1,"超市里人很多。","chāoshì lǐ rén hěn duō.","スーパーの中は人がすごく多いです。"],
-      [2,"我有两个苹果。","wǒ yǒu liǎng ge píngguǒ.","りんごを2個持っています。"],
+      [2,"一加一等于二。","yī jiā yī děngyú èr.","1足す1は2です。"],
       [2,"现在二月。","xiànzài èryuè.","今2月です。"],
       [3,"我很高兴。","wǒ hěn gāoxìng.","私はとても嬉しいです。"],
       [3,"今天天气很好。","jīntiān tiānqì hěn hǎo.","今日はとても天気がいいです。"],
@@ -2440,7 +2454,7 @@ const sectionsData = {
       [5,"那里有个书店。","nàlǐ yǒu ge shūdiàn.","あそこに書店があります。"],
       [6,"今天很热。","jīntiān hěn rè.","今日はすごく暑いです。"],
       [6,"夏天很热。","xiàtiān hěn rè.","夏はすごく暑いです。"],
-      [7,"你今年多大了?","nǐ jīnnián duō dà le?","今年何歳になりましたか?"],
+      [7,"我女儿今年三岁。","wǒ nǚ'ér jīnnián sān suì.","娘は今年3歳です。"],
       [7,"我二十岁了。","wǒ èrshí suì le.","私は20歳になりました。"],
       [8,"我们几点下课?","wǒmen jǐ diǎn xiàkè?","何時に授業が終わりますか?"],
       [8,"下课了,我们走吧。","xiàkè le, wǒmen zǒu ba.","授業終わったから、行きましょう。"],
@@ -3118,7 +3132,7 @@ const sectionsData = {
       [7,"我不吃肉。","wǒ bù chī ròu.","私は肉を食べません。"],
       [7,"这个肉很好吃。","zhège ròu hěn hǎochī.","この肉すごく美味しいです。"],
       [8,"我买了一条裤子。","wǒ mǎi le yì tiáo kùzi.","ズボンを1本買いました。"],
-      [8,"河里有很多鱼。","hé lǐ yǒu hěn duō yú.","川にたくさんの魚がいます。"],
+      [8,"这条鱼很大。","zhè tiáo yú hěn dà.","この魚は大きいです。"],
       [9,"他笑了。","tā xiào le.","彼は笑いました。"],
       [9,"别笑我。","bié xiào wǒ.","私を笑わないでください。"],
       [10,"我喜欢吃鱼。","wǒ xǐhuan chī yú.","私は魚を食べるのが好きです。"],
@@ -5098,7 +5112,7 @@ const sectionsData = {
       [9,"我们一块儿去吧。","wǒmen yíkuàir qù ba.","一緒に行きましょう。"],
       [9,"一块儿吃饭吧。","yíkuàir chīfàn ba.","一緒にご飯を食べましょう。"],
       [10,"直到现在我才明白。","zhídào xiànzài wǒ cái míngbai.","今になってやっと分かりました。"],
-      [10,"我们一直等到最后。","wǒmen yìzhí děng dào zuìhòu.","私たちは最後までずっと待ちました。"],
+      [10,"我直到晚上才回家。","wǒ zhídào wǎnshang cái huí jiā.","私は夜になってやっと家に帰りました。"],
     ],
     dialogues: [
       [1,[["A","你参加比赛了吗?","nǐ cānjiā bǐsài le ma?","試合参加した?"],["B","参加了,拿了第二名。","cānjiā le, ná le dì èr míng.","参加したよ、2位を取ったんだ。"]]],
@@ -5184,8 +5198,8 @@ const sectionsData = {
       [3,"你放心吧,没问题。","nǐ fàngxīn ba, méi wèntí.","安心してください、問題ありません。"],
       [4,"他是有名的画家。","tā shì yǒumíng de huàjiā.","彼は有名な画家です。"],
       [4,"我想当画家。","wǒ xiǎng dāng huàjiā.","私は画家になりたいです。"],
-      [5,"花开了。","huā kāi le.","花が咲きました。"],
-      [5,"春天花都开了。","chūntiān huā dōu kāi le.","春にはすべての花が咲きます。"],
+      [5,"樱花三月开花。","yīnghuā sān yuè kāihuā.","桜は3月に咲きます。"],
+      [5,"这种花春天开花。","zhè zhǒng huā chūntiān kāihuā.","この花は春に咲きます。"],
       [6,"我是南方人。","wǒ shì nánfāngrén.","私は南方出身です。"],
       [6,"南方菜偏甜。","nánfāng cài piān tián.","南方料理は甘め寄りです。"],
       [7,"他一直在我身边。","tā yìzhí zài wǒ shēnbiān.","彼はずっと私のそばにいます。"],
@@ -6384,7 +6398,7 @@ const sectionsData = {
       [1,"啊,是你啊!","ā, shì nǐ a!","ああ、あなたでしたか!"],
       [1,"啊,原来如此。","ā, yuánlái rúcǐ.","ああ、なるほど。"],
       [2,"此外还有别的问题。","cǐwài hái yǒu bié de wèntí.","この他にも問題があります。"],
-      [2,"除此之外没有了。","chú cǐ zhīwài méiyǒu le.","これ以外にはありません。"],
+      [2,"此外,还有一个问题。","cǐwài, hái yǒu yí ge wèntí.","このほかに、もう一つ問題があります。"],
       [3,"考试分数出来了。","kǎoshì fēnshù chūlái le.","試験の点数が出ました。"],
       [3,"这道数学分数题。","zhè dào shùxué fēnshù tí.","この数学の分数の問題。"],
       [4,"我们要互相帮助。","wǒmen yào hùxiāng bāngzhù.","私たちはお互いに助け合わないといけません。"],
@@ -7267,7 +7281,7 @@ const sectionsData = {
       [9,"请小心。","qǐng xiǎoxīn.","気をつけてください。"],
       [9,"我很开心。","wǒ hěn kāixīn.","私はすごく嬉しいです。"],
       [10,"我早晨锻炼。","wǒ zǎochen duànliàn.","私は早朝に鍛えます。"],
-      [10,"清晨的空气很新鲜。","qīngchén de kōngqì hěn xīnxiān.","早朝の空気すごく新鮮です。"],
+      [10,"早晨的空气很新鲜。","zǎochen de kōngqì hěn xīnxiān.","早朝の空気はとても新鮮です。"],
     ],
     dialogues: [
       [1,[["A","对不起,我迟到了。","duìbuqǐ, wǒ chídào le.","すみません、遅刻しました。"],["B","没关系。","méi guānxi.","大丈夫ですよ。"]]],
@@ -8274,7 +8288,7 @@ const sectionsData = {
       [6,"春天的天气很暖和。","chūntiān de tiānqì hěn nuǎnhuo.","春の天気すごく暖かいです。"],
       [7,"今天三十摄氏度。","jīntiān sānshí shèshìdù.","今日は摂氏30度です。"],
       [7,"零下五摄氏度。","língxià wǔ shèshìdù.","摂氏マイナス5度です。"],
-      [8,"请把车停在这里。","qǐng bǎ chē tíng zài zhèlǐ.","車をここに駐車してください。"],
+      [8,"这里不能停车。","zhèlǐ bù néng tíngchē.","ここは駐車できません。"],
       [8,"停车场在哪儿?","tíngchē chǎng zài nǎr?","駐車場はどこですか?"],
       [9,"我压力很大。","wǒ yālì hěn dà.","私はプレッシャーがすごく大きいです。"],
       [9,"要学会缓解压力。","yào xuéhuì huǎnjiě yālì.","プレッシャーを緩和することを学ばないといけません。"],
@@ -10585,7 +10599,7 @@ const sectionsData = {
       [5,"我们住旅馆吧。","wǒmen zhù lǚguǎn ba.","旅館に泊まりましょう。"],
       [5,"我在找旅馆。","wǒ zài zhǎo lǚguǎn.","旅館を探しています。"],
       [6,"我感觉很轻松。","wǒ gǎnjué hěn qīngsōng.","すごく気楽に感じます。"],
-      [6,"请放松心情。","qǐng fàngsōng xīnqíng.","気持ちをリラックスさせてください。"],
+      [6,"考完试,我觉得很轻松。","kǎo wán shì, wǒ juéde hěn qīngsōng.","試験が終わって、気が楽になりました。"],
       [7,"我们很熟。","wǒmen hěn shú.","私たちはすごく親しいです。"],
       [7,"我很熟悉这里。","wǒ hěn shúxi zhèlǐ.","ここにすごく詳しいです。"],
       [8,"我住在西部。","wǒ zhù zài xībù.","私は西部に住んでいます。"],
@@ -10870,7 +10884,7 @@ const sectionsData = {
       [3,"请放进盒子里。","qǐng fàng jìn hézi lǐ.","箱の中に入れてください。"],
       [3,"这是一个小盒子。","zhè shì yí ge xiǎo hézi.","これは小さな箱です。"],
       [4,"这里禁止吸烟。","zhèlǐ jìnzhǐ xīyān.","ここは喫煙禁止です。"],
-      [4,"严禁停车。","yánjìn tíngchē.","駐車厳禁です。"],
+      [4,"这里禁止停车。","zhèlǐ jìnzhǐ tíngchē.","ここは駐車禁止です。"],
       [5,"这很麻烦。","zhè hěn máfan.","これはすごく面倒です。"],
       [5,"麻烦你了。","máfan nǐ le.","お手数をおかけしました。"],
       [6,"这两个有区别。","zhè liǎng ge yǒu qūbié.","この2つには区別があります。"],
@@ -11158,7 +11172,7 @@ const sectionsData = {
       [2,"费用很高。","fèiyong hěn gāo.","費用すごく高いです。"],
       [3,"她是一名护士。","tā shì yì míng hùshi.","彼女は看護師です。"],
       [3,"我想当护士。","wǒ xiǎng dāng hùshi.","看護師になりたいです。"],
-      [4,"请报警。","qǐng bàojǐng.","通報してください。"],
+      [4,"警察来了。","jǐngchá lái le.","警察が来ました。"],
       [4,"找警察帮忙。","zhǎo jǐngchá bāngmáng.","警察に助けを求めてください。"],
       [5,"这里风景很美。","zhèlǐ fēngjǐng hěn měi.","ここは風景すごく美しいです。"],
       [5,"她很美丽。","tā hěn měilì.","彼女はすごく美しいです。"],
@@ -12262,7 +12276,7 @@ const sectionsData = {
     ],
     examples: [
       [1,"这是我的小宝贝。","zhè shì wǒ de xiǎo bǎobèi.","これは私の小さな宝物です。"],
-      [1,"这件东西很珍贵。","zhè jiàn dōngxi hěn zhēnguì.","この物すごく貴重です。"],
+      [1,"宝贝,快睡觉吧。","bǎobèi, kuài shuìjiào ba.","いい子だから、早く寝なさい。"],
       [2,"请帮我传个话。","qǐng bāng wǒ chuán ge huà.","伝言を伝えるのを手伝ってください。"],
       [2,"这是传统习俗。","zhè shì chuántǒng xísú.","これは伝統的な風習です。"],
       [3,"仿佛回到了过去。","fǎngfú huídào le guòqù.","まるで過去に戻ったようです。"],
@@ -13768,7 +13782,7 @@ const sectionsData = {
       [6,"这创造了奇迹。","zhè chuàngzào le qíjì.","これは奇跡を創造しました。"],
       [6,"发生了奇迹。","fāshēng le qíjì.","奇跡が起きました。"],
       [7,"这是重要时刻。","zhè shì zhòngyào shíkè.","これは重要な瞬間です。"],
-      [7,"每时每刻都想着你。","měi shí měi kè dōu xiǎngzhe nǐ.","いつもあなたのことを思っています。"],
+      [7,"这是最重要的时刻。","zhè shì zuì zhòngyào de shíkè.","これは一番大事な瞬間です。"],
       [8,"这是完美的结局。","zhè shì wánměi de jiéjú.","これは完璧な結末です。"],
       [8,"他追求完美。","tā zhuīqiú wánměi.","彼は完璧さを追求しています。"],
       [9,"这是传统样式。","zhè shì chuántǒng yàngshì.","これは伝統的なスタイルです。"],
@@ -14580,7 +14594,7 @@ const sectionsData = {
       [2,"这个数字大于零。","zhège shùzì dàyú líng.","この数字はゼロより大きいです。"],
       [2,"结果大于预期。","jiéguǒ dàyú yùqī.","結果は予想より大きいです。"],
       [3,"要高效工作。","yào gāoxiào gōngzuò.","効率的に働かないといけません。"],
-      [3,"这样效率很高。","zhèyàng xiàolǜ hěn gāo.","こうすると効率すごく高いです。"],
+      [3,"这是一种高效的方法。","zhè shì yì zhǒng gāoxiào de fāngfǎ.","これは効率的な方法です。"],
       [4,"我们邀请了嘉宾。","wǒmen yāoqǐng le jiābīn.","私たちはゲストを招待しました。"],
       [4,"欢迎各位嘉宾。","huānyíng gèwèi jiābīn.","ゲストの皆様を歓迎します。"],
       [5,"这是联合国。","zhè shì liánhéguó.","これは国際連合です。"],
@@ -19108,7 +19122,7 @@ const sectionsData = {
       [1,"这个礼物很昂贵。","zhège lǐwù hěn ángguì.","このプレゼントすごく高価です。"],
       [1,"价格昂贵。","jiàgé ángguì.","価格が高価です。"],
       [2,"她出场表演了。","tā chūchǎng biǎoyǎn le.","彼女は登場して公演しました。"],
-      [2,"运动员上场了。","yùndòngyuán shàngchǎng le.","選手が入場しました。"],
+      [2,"明星出场了。","míngxīng chūchǎng le.","スターが登場しました。"],
       [3,"动物在繁殖后代。","dòngwù zài fánzhí hòudài.","動物が子孫を繁殖しています。"],
       [3,"大量繁殖。","dàliàng fánzhí.","大量に繁殖します。"],
       [4,"这留下了痕迹。","zhè liúxià le hénjì.","これは痕跡を残しました。"],
@@ -19883,7 +19897,7 @@ const sectionsData = {
       [2,"代代传承下来。","dàidài chuánchéng xiàlái.","代々継承されてきました。"],
       [3,"这是肥沃土地。","zhè shì féiwò tǔdì.","これは肥沃な土地です。"],
       [3,"这是肥沃平原。","zhè shì féiwò píngyuán.","これは肥沃な平原です。"],
-      [4,"要互相帮助。","yào hùxiāng bāngzhù.","お互いに助け合わないといけません。"],
+      [4,"邻居之间要互助。","línjū zhījiān yào hùzhù.","近所同士で助け合うべきです。"],
       [4,"要互助合作。","yào hùzhù hézuò.","助け合って協力しないといけません。"],
       [5,"我们下一局棋吧。","wǒmen xià yì jú qí ba.","将棋を1局しましょう。"],
       [5,"这是最后一局。","zhè shì zuìhòu yì jú.","これは最後の1局です。"],
@@ -21484,7 +21498,7 @@ const sectionsData = {
       [8,"他获得了铜牌。","tā huòdé le tóngpái.","彼は銅メダルを獲得しました。"],
       [8,"他是铜牌得主。","tā shì tóngpái dézhǔ.","彼は銅メダル獲得者です。"],
       [9,"要进行血型检测。","yào jìnxíng xuèxíng jiǎncè.","血液型検査を行わないといけません。"],
-      [9,"我是A型血。","wǒ shì A xíng xuè.","私はA型です。"],
+      [9,"你是什么血型?","nǐ shì shénme xuèxíng?","あなたは何型ですか?"],
       [10,"要注意照明设备。","yào zhùyì zhàomíng shèbèi.","照明設備に注意しないといけません。"],
       [10,"这是公共照明。","zhè shì gōnggòng zhàomíng.","これは公共照明です。"],
     ],
@@ -23067,7 +23081,7 @@ const sectionsData = {
       [4,"这是传统技艺。","zhè shì chuántǒng jìyì.","これは伝統技芸です。"],
       [4,"技艺精湛。","jìyì jīngzhàn.","技芸すごく精緻です。"],
       [5,"企业亏损了。","qǐyè kuīsǔn le.","企業が赤字を出しました。"],
-      [5,"要扭亏为盈。","yào niǔkuī-wéiyíng.","赤字を黒字に転じないといけません。"],
+      [5,"公司今年亏损了。","gōngsī jīnnián kuīsǔn le.","会社は今年赤字を出しました。"],
       [6,"他片刻不停。","tā piànkè bù tíng.","彼はひとときも止まりません。"],
       [6,"要休息片刻。","yào xiūxi piànkè.","ひととき休まないといけません。"],
       [7,"这有神奇效果。","zhè yǒu shénqí xiàoguǒ.","これには神秘的な効果があります。"],
@@ -23117,7 +23131,7 @@ const sectionsData = {
       [5,"这个问题困扰已久。","zhège wèntí kùnrǎo yǐjiǔ.","この問題は長い間悩ませています。"],
       [5,"深受困扰。","shēnshòu kùnrǎo.","深く悩まされています。"],
       [6,"这是片面观点。","zhè shì piànmiàn guāndiǎn.","これは偏った見解です。"],
-      [6,"不要以偏概全。","búyào yǐ piān gài quán.","一部で全体を判断しないでください。"],
+      [6,"这个看法很片面。","zhège kànfǎ hěn piànmiàn.","この見方はとても偏っています。"],
       [7,"要培养审美观。","yào péiyǎng shěnměiguān.","美意識を養わないといけません。"],
       [7,"要提高审美。","yào tígāo shěnměi.","美的感覚を向上させないといけません。"],
       [8,"哇,好漂亮!","wā, hǎo piàoliang!","ワッ、すごく綺麗!"],
@@ -23497,7 +23511,7 @@ const sectionsData = {
       [2,"这是一座岛。","zhè shì yí zuò dǎo.","これは1つの島です。"],
       [2,"这是海岛。","zhè shì hǎidǎo.","これは海島です。"],
       [3,"要供给食物。","yào gōngjǐ shíwù.","食物を供給しないといけません。"],
-      [3,"要注意供求关系。","yào zhùyì gōngqiú guānxi.","需給関係に注意しないといけません。"],
+      [3,"要保证水的供给。","yào bǎozhèng shuǐ de gōngjǐ.","水の供給を確保しなければなりません。"],
       [4,"这是美丽家园。","zhè shì měilì jiāyuán.","これは美しい故郷です。"],
       [4,"要重建家园。","yào chóngjiàn jiāyuán.","故郷を再建しないといけません。"],
       [5,"他拦住了我。","tā lánzhù le wǒ.","彼は私を遮り止めました。"],
@@ -24706,7 +24720,7 @@ const sectionsData = {
       [4,"这有间接影响。","zhè yǒu jiànjiē yǐngxiǎng.","これは間接的な影響があります。"],
       [4,"这是间接经验。","zhè shì jiànjiē jīngyàn.","これは間接的な経験です。"],
       [5,"没有例外。","méiyǒu lìwài.","例外はありません。"],
-      [5,"这次破例了。","zhè cì pòlì le.","今回は例外を破りました。"],
+      [5,"这次是个例外。","zhè cì shì ge lìwài.","今回は例外です。"],
       [6,"要启发思维。","yào qǐfā sīwéi.","思考を啓発しないといけません。"],
       [6,"我受到了启发。","wǒ shòudào le qǐfā.","私は啓発を受けました。"],
       [7,"要注意视觉效果。","yào zhùyì shìjué xiàoguǒ.","視覚効果に注意しないといけません。"],
@@ -24945,7 +24959,7 @@ const sectionsData = {
       [3,"前面要拐弯。","qiánmiàn yào guǎiwān.","前方で曲がらないといけません。"],
       [3,"在拐角处。","zài guǎijiǎo chù.","角のところにあります。"],
       [4,"他获得了奖牌。","tā huòdé le jiǎngpái.","彼はメダルを獲得しました。"],
-      [4,"这是金牌银牌。","zhè shì jīnpái yínpái.","これは金メダル銀メダルです。"],
+      [4,"他获得了三块奖牌。","tā huòdé le sān kuài jiǎngpái.","彼はメダルを3つ獲得しました。"],
       [5,"请点击链接。","qǐng diǎnjī liànjiē.","リンクをクリックしてください。"],
       [5,"这是超链接。","zhè shì chāoliànjiē.","これはハイパーリンクです。"],
       [6,"这是气体分子。","zhè shì qìtǐ fēnzǐ.","これは気体分子です。"],
@@ -25577,7 +25591,7 @@ const sectionsData = {
       [6,"前者与后者不同。","qiánzhě yǔ hòuzhě bùtóng.","前者と後者は異なります。"],
       [6,"我选择前者。","wǒ xuǎnzé qiánzhě.","私は前者を選択します。"],
       [7,"他收藏书画。","tā shōucáng shūhuà.","彼は書画を収蔵しています。"],
-      [7,"这是字画。","zhè shì zìhuà.","これは書画です。"],
+      [7,"他喜欢收藏书画。","tā xǐhuan shōucáng shūhuà.","彼は書画の収集が好きです。"],
       [8,"这是误会。","zhè shì wùhuì.","これは誤解です。"],
       [8,"不要耽误时间。","búyào dānwu shíjiān.","時間を遅らせないでください。"],
       [9,"要隐藏信息。","yào yǐncáng xìnxī.","情報を隠さないといけません。"],
@@ -27832,7 +27846,7 @@ const sectionsData = {
       [1,"他被罢免了职务。","tā bèi bàmiǎn le zhíwù.","彼は職務を罷免されました。"],
       [1,"要罢免总统。","yào bàmiǎn zǒngtǒng.","大統領を罷免しないといけません。"],
       [2,"他不肯罢休。","tā bù kěn bàxiū.","彼はあきらめようとしません。"],
-      [2,"要善罢甘休。","yào shànbà-gānxiū.","すんなりとあきらめないといけません。"],
+      [2,"不达目的,决不罢休。","bù dá mùdì, jué bù bàxiū.","目的を達成するまで決してあきらめません。"],
       [3,"他霸占了土地。","tā bàzhàn le tǔdì.","彼は土地を独占しました。"],
       [3,"要霸占资源。","yào bàzhàn zīyuán.","資源を独占しないといけません。"],
       [4,"请把面包掰开。","qǐng bǎ miànbāo bāikāi.","パンを手で割いてください。"],
@@ -28026,9 +28040,9 @@ const sectionsData = {
       [4,"他遭到了绑架。","tā zāodào le bǎngjià.","彼は誘拐に遭いました。"],
       [4,"这是绑架案。","zhè shì bǎngjiààn.","これは誘拐事件です。"],
       [5,"这有十磅。","zhè yǒu shí bàng.","これは10ポンドあります。"],
-      [5,"这是英镑。","zhè shì yīngbàng.","これはイギリスポンドです。"],
+      [5,"这个箱子有十磅重。","zhège xiāngzi yǒu shí bàng zhòng.","この箱は10ポンドの重さです。"],
       [6,"我在煲汤。","wǒ zài bāotāng.","スープを煮込んでいます。"],
-      [6,"这是砂锅。","zhè shì shāguō.","これは土鍋です。"],
+      [6,"妈妈在煲汤。","māma zài bāo tāng.","母はスープを煮込んでいます。"],
       [7,"要剥皮。","yào bāopí.","皮を剥かないといけません。"],
       [7,"要剥开包装。","yào bāokāi bāozhuāng.","包装を剥がさないといけません。"],
       [8,"不要包庇罪犯。","búyào bāobì zuìfàn.","犯罪者をかばわないでください。"],
@@ -28167,7 +28181,7 @@ const sectionsData = {
       [3,"要支付报酬。","yào zhīfù bàochou.","報酬を支払わないといけません。"],
       [3,"这是丰厚报酬。","zhè shì fēnghòu bàochou.","これは手厚い報酬です。"],
       [4,"他要为父报仇。","tā yào wèi fù bàochóu.","彼は父の仇を討とうとしています。"],
-      [4,"这是复仇故事。","zhè shì fùchóu gùshi.","これは復讐の物語です。"],
+      [4,"他发誓要报仇。","tā fāshì yào bàochóu.","彼は仇を討つと誓いました。"],
       [5,"要报答父母。","yào bàodá fùmǔ.","両親に恩返ししないといけません。"],
       [5,"要报答恩情。","yào bàodá ēnqíng.","恩に報いないといけません。"],
       [6,"这辆车报废了。","zhè liàng chē bàofèi le.","この車は使い物にならなくなりました。"],
@@ -28317,7 +28331,7 @@ const sectionsData = {
       [6,"汽车在奔驰。","qìchē zài bēnchí.","車が疾走しています。"],
       [7,"他奔赴了前线。","tā bēnfù le qiánxiàn.","彼は前線に駆けつけました。"],
       [7,"要奔赴现场。","yào bēnfù xiànchǎng.","現場に駆けつけないといけません。"],
-      [8,"要安分守己。","yào ānfèn-shǒujǐ.","分をわきまえないといけません。"],
+      [8,"做好自己的本分。","zuò hǎo zìjǐ de běnfèn.","自分の本分をしっかり果たしましょう。"],
       [8,"这是本分工作。","zhè shì běnfèn gōngzuò.","これは本分の仕事です。"],
       [9,"我没有本钱。","wǒ méiyǒu běnqián.","私には元手がありません。"],
       [9,"他赔了本钱。","tā péi le běnqián.","彼は元手を失いました。"],
@@ -28410,14 +28424,14 @@ const sectionsData = {
       [5,"他逼迫我签字。","tā bīpò wǒ qiānzì.","彼は私に署名を強要しました。"],
       [5,"他遭到了逼迫。","tā zāodào le bīpò.","彼は強要を受けました。"],
       [6,"描写得很逼真。","miáoxiě de hěn bīzhēn.","描写がすごく真に迫っています。"],
-      [6,"栩栩如生。","xǔxǔ-rúshēng.","生き生きと真に迫っています。"],
+      [6,"这幅画画得很逼真。","zhè fú huà huà de hěn bīzhēn.","この絵は真に迫っています。"],
       [7,"他流鼻涕了。","tā liú bítì le.","彼は鼻水が出ています。"],
       [7,"要擦鼻涕。","yào cā bítì.","鼻水を拭かないといけません。"],
       [8,"这种现象比比皆是。","zhè zhǒng xiànxiàng bǐbǐ-jiēshì.","この種の現象は至る所にあります。"],
       [9,"这是笔墨纸砚。","zhè shì bǐmò-zhǐyàn.","これは文房四宝です。"],
       [9,"笔墨难以形容。","bǐmò nányǐ xíngróng.","言葉では形容しがたいです。"],
       [10,"我们比试一下。","wǒmen bǐshi yíxià.","私たち少し腕比べをしましょう。"],
-      [10,"要一较高下。","yào yí jiào gāoxià.","優劣を1度競わないといけません。"],
+      [10,"我们比试一下吧。","wǒmen bǐshi yíxià ba.","腕比べをしてみましょう。"],
     ],
     dialogues: [
       [1,[["A","他怎么了?","tā zěnme le?","彼どうしたの?"],["B","精神崩溃了。","jīngshén bēngkuì le.","精神崩壊したんだよ。"]]],
@@ -28923,7 +28937,7 @@ const sectionsData = {
       [2,"要剥削劳工。","yào bōxuē láogōng.","労働者を搾取しないといけません。"],
       [2,"他遭到了剥削。","tā zāodào le bōxuē.","彼は搾取に遭いました。"],
       [3,"经历了波折。","jīnglì le bōzhé.","紆余曲折を経験しました。"],
-      [3,"这是一波三折。","zhè shì yìbō-sānzhé.","これは何度も曲折があります。"],
+      [3,"事情经历了很多波折。","shìqing jīnglì le hěn duō bōzhé.","物事は多くの紆余曲折を経ました。"],
       [4,"这是我伯伯。","zhè shì wǒ bóbo.","これは私のおじさんです。"],
       [4,"我去伯伯家。","wǒ qù bóbo jiā.","おじさんの家に行きます。"],
       [5,"中华文化博大精深。","Zhōnghuá wénhuà bódà-jīngshēn.","中華文化は博大で奥深いです。"],
@@ -29151,7 +29165,7 @@ const sectionsData = {
     ],
     examples: [
       [1,"您过奖了,不敢当。","nín guòjiǎng le, bùgǎndāng.","過分なお褒めです、恐れ入ります。"],
-      [2,"我们望尘莫及。","wǒmen wàngchén-mòjí.","私たちは足元にも及びません。"],
+      [2,"我的水平远远不及他。","wǒ de shuǐpíng yuǎnyuǎn bùjí tā.","私の実力は彼に遠く及びません。"],
       [2,"我来不及了。","wǒ láibují le.","私は間に合いません。"],
       [3,"要更换部件。","yào gēnghuàn bùjiàn.","部品を交換しないといけません。"],
       [3,"这是机械部件。","zhè shì jīxiè bùjiàn.","これは機械部品です。"],
@@ -30245,7 +30259,7 @@ const sectionsData = {
       [5,"他整天愁眉苦脸。","tā zhěngtiān chóuméi-kǔliǎn.","彼は一日中浮かない顔をしています。"],
       [6,"人口稠密。","rénkǒu chóumì.","人口密集しています。"],
       [6,"这是稠密地区。","zhè shì chóumì dìqū.","これは密集した地区です。"],
-      [7,"要化敌为友。","yào huàdí-wéiyǒu.","敵を友に変えないといけません。"],
+      [7,"他们以前是仇人。","tāmen yǐqián shì chóurén.","彼らは以前、仇敵同士でした。"],
       [7,"他遇见了仇人。","tā yùjiàn le chóurén.","彼は仇敵に出会いました。"],
       [8,"他瞅了一眼。","tā chǒu le yì yǎn.","彼はちらっと目にしました。"],
       [8,"他瞅着我。","tā chǒu zhe wǒ.","彼は私を見ています。"],
@@ -30343,7 +30357,7 @@ const sectionsData = {
       [7,"他出手阔绰。","tā chūshǒu kuòchuò.","彼はお金の使い方すごく気前がいいです。"],
       [8,"政策出台了。","zhèngcè chūtái le.","政策が登場しました。"],
       [8,"要出台措施。","yào chūtái cuòshī.","措置を打ち出さないといけません。"],
-      [9,"他终于出人头地。","tā zhōngyú chūréntóudì.","彼はついに頭角を現しました。"],
+      [9,"他在公司里很快就出头了。","tā zài gōngsī lǐ hěn kuài jiù chūtóu le.","彼は会社ですぐに頭角を現しました。"],
       [9,"要熬出头。","yào áo chūtóu.","苦労を経て頭角を現さないといけません。"],
       [10,"这是出土文物。","zhè shì chūtǔ wénwù.","これは出土文物です。"],
       [10,"这刚出土。","zhè gāng chūtǔ.","これは出土したばかりです。"],
@@ -31660,7 +31674,7 @@ const sectionsData = {
       [9,"道路颠簸不平。","dàolù diānbǒ bùpíng.","道路が揺れて平らではありません。"],
       [9,"飞机颠簸得厉害。","fēijī diānbǒ de lìhai.","飛行機がすごく揺れます。"],
       [10,"不要颠倒是非。","búyào diāndǎo shìfēi.","是非を転倒させないでください。"],
-      [10,"这是本末倒置。","zhè shì běnmò dàozhì.","これは本末転倒です。"],
+      [10,"你把顺序颠倒了。","nǐ bǎ shùnxù diāndǎo le.","順番を逆にしていますよ。"],
     ],
     dialogues: [
       [1,[["A","他做了什么?","tā zuò le shénme?","彼何したの?"],["B","递交了辞呈。","dìjiāo le cíchéng.","辞表を提出したよ。"]]],
@@ -31973,7 +31987,7 @@ const sectionsData = {
     ],
     examples: [
       [1,"这是东道主国家。","zhè shì dōngdàozhǔ guójiā.","これは主催国です。"],
-      [1,"要尽地主之谊。","yào jìn dìzhǔ zhī yì.","主催者としてのもてなしを尽くさないといけません。"],
+      [1,"这次比赛的东道主是中国。","zhè cì bǐsài de dōngdàozhǔ shì Zhōngguó.","今回の大会の主催国は中国です。"],
       [2,"不要东张西望。","búyào dōngzhāng-xīwàng.","きょろきょろしないでください。"],
       [3,"他是董事会成员。","tā shì dǒngshìhuì chéngyuán.","彼は取締役会のメンバーです。"],
       [3,"他担任董事。","tā dānrèn dǒngshì.","彼は取締役を担当しています。"],
@@ -32213,7 +32227,7 @@ const sectionsData = {
       [3,"辞藻堆砌。","cízǎo duīqì.","言葉が無理に飾り立てられています。"],
       [4,"要兑现承诺。","yào duìxiàn chéngnuò.","約束を実現しないといけません。"],
       [5,"这是河的对岸。","zhè shì hé de duì'àn.","これは川の対岸です。"],
-      [5,"隔岸相望。","géàn xiāngwàng.","対岸を望みます。"],
+      [5,"河对岸有一个小村子。","hé duì'àn yǒu yí ge xiǎo cūnzi.","川の対岸に小さな村があります。"],
       [6,"这是电影对白。","zhè shì diànyǐng duìbái.","これは映画のセリフです。"],
       [6,"这是经典对白。","zhè shì jīngdiǎn duìbái.","これは古典的なセリフです。"],
       [7,"要制定对策。","yào zhìdìng duìcè.","対策を制定しないといけません。"],
@@ -32922,14 +32936,16 @@ const sectionsData = {
       [4,"要用肥皂洗手。","yào yòng féizào xǐ shǒu.","石鹸で手を洗わないといけません。"],
       [5,"不要诽谤他人。","búyào fěibàng tārén.","他人を中傷しないでください。"],
       [5,"他遭到了诽谤。","tā zāodào le fěibàng.","彼は中傷を受けました。"],
-      [6,"要废除旧制度。","yào fèichú jiù zhìdù.","古い制度を廃止しないといけません。"],
-      [6,"要废除法律。","yào fèichú fǎlǜ.","法律を廃止しないといけません。"],
-      [7,"这件事闹得沸沸扬扬。","zhè jiàn shì nào de fèifèiyángyáng.","この件は世間を騒がせました。"],
-      [8,"少说废话。","shǎo shuō fèihuà.","無駄話を少なくしてください。"],
-      [8,"他废话连篇。","tā fèihuà liánpiān.","彼は無駄話ばかりです。"],
-      [9,"这很费劲。","zhè hěn fèijìn.","これすごく骨が折れます。"],
-      [9,"要费劲儿爬山。","yào fèijìnr páshān.","骨を折って山を登らないといけません。"],
-      [10,"要施肥料。","yào shī féiliào.","肥料を施さないといけません。"],
+      [6,"这台电脑已经废了。","zhè tái diànnǎo yǐjīng fèi le.","このパソコンはもう使い物になりません。"],
+      [6,"别把这些材料废掉。","bié bǎ zhèxiē cáiliào fèidiào.","この材料を無駄にしないで。"],
+      [7,"要废除旧制度。","yào fèichú jiù zhìdù.","古い制度を廃止しないといけません。"],
+      [7,"要废除法律。","yào fèichú fǎlǜ.","法律を廃止しないといけません。"],
+      [8,"这件事闹得沸沸扬扬。","zhè jiàn shì nào de fèifèiyángyáng.","この件は世間を騒がせました。"],
+      [8,"这个消息传得沸沸扬扬。","zhège xiāoxi chuán de fèifèiyángyáng.","このニュースは大騒ぎになっています。"],
+      [9,"少说废话。","shǎo shuō fèihuà.","無駄話を少なくしてください。"],
+      [9,"他废话连篇。","tā fèihuà liánpiān.","彼は無駄話ばかりです。"],
+      [10,"这很费劲。","zhè hěn fèijìn.","これすごく骨が折れます。"],
+      [10,"要费劲儿爬山。","yào fèijìnr páshān.","骨を折って山を登らないといけません。"],
     ],
     dialogues: [
       [1,[["A","鸟在做什么?","niǎo zài zuò shénme?","鳥何してるの?"],["B","展翅飞翔。","zhǎnchì fēixiáng.","翼を広げて飛翔してるよ。"]]],
@@ -32937,11 +32953,11 @@ const sectionsData = {
       [3,[["A","要怎么种花?","yào zěnme zhòng huā?","どう花を植える?"],["B","要施肥料。","yào shī féiliào.","肥料を施さないと。"]]],
       [4,[["A","要怎么洗手?","yào zěnme xǐ shǒu?","どう手を洗う?"],["B","用肥皂洗。","yòng féizào xǐ.","石鹸で洗うんだよ。"]]],
       [5,[["A","他怎么了?","tā zěnme le?","彼どうしたの?"],["B","遭到了诽谤。","zāodào le fěibàng.","中傷を受けたんだよ。"]]],
-      [6,[["A","要怎么改革?","yào zěnme gǎigé?","どう改革する?"],["B","废除旧制度。","fèichú jiù zhìdù.","古い制度を廃止するよ。"]]],
-      [7,[["A","这件事怎么样?","zhè jiàn shì zěnmeyàng?","この件どう?"],["B","闹得沸沸扬扬。","nào de fèifèiyángyáng.","世間を騒がせたよ。"]]],
-      [8,[["A","他说话怎么样?","tā shuōhuà zěnmeyàng?","彼の話し方どう?"],["B","废话连篇。","fèihuà liánpiān.","無駄話ばかりだよ。"]]],
-      [9,[["A","这个项目怎么样?","zhège xiàngmù zěnmeyàng?","このプロジェクトどう?"],["B","很费劲。","hěn fèijìn.","すごく骨が折れるよ。"]]],
-      [10,[["A","这块地怎么样了?","zhè kuài dì zěnmeyàng le?","この畑どうなった?"],["B","施了肥料。","shī le féiliào.","肥料を施したよ。"]]],
+      [6,[["A","这台旧电脑还能用吗?","zhè tái jiù diànnǎo hái néng yòng ma?","この古いパソコンまだ使える?"],["B","已经废了。","yǐjīng fèi le.","もう使い物にならないよ。"]]],
+      [7,[["A","要怎么改革?","yào zěnme gǎigé?","どう改革する?"],["B","废除旧制度。","fèichú jiù zhìdù.","古い制度を廃止するよ。"]]],
+      [8,[["A","这件事怎么样?","zhè jiàn shì zěnmeyàng?","この件どう?"],["B","闹得沸沸扬扬。","nào de fèifèiyángyáng.","世間を騒がせたよ。"]]],
+      [9,[["A","他说话怎么样?","tā shuōhuà zěnmeyàng?","彼の話し方どう?"],["B","废话连篇。","fèihuà liánpiān.","無駄話ばかりだよ。"]]],
+      [10,[["A","这个项目怎么样?","zhège xiàngmù zěnmeyàng?","このプロジェクトどう?"],["B","很费劲。","hěn fèijìn.","すごく骨が折れるよ。"]]],
     ]
   },
   655: {
@@ -33063,7 +33079,7 @@ const sectionsData = {
       [4,"要去上坟。","yào qù shàngfén.","墓参りに行かないといけません。"],
       [4,"这是祖坟。","zhè shì zǔfén.","これは先祖の墓です。"],
       [5,"要修建坟墓。","yào xiūjiàn fénmù.","墓を建てないといけません。"],
-      [5,"要去扫墓。","yào qù sǎomù.","墓参りに行かないといけません。"],
+      [5,"这是他祖父的坟墓。","zhè shì tā zǔfù de fénmù.","これは彼の祖父の墓です。"],
       [6,"要焚烧垃圾。","yào fénshāo lājī.","ゴミを焼却しないといけません。"],
       [6,"禁止焚烧。","jìnzhǐ fénshāo.","焼却を禁止します。"],
       [7,"要磨成粉末。","yào móchéng fěnmò.","粉末に挽かないといけません。"],
@@ -33388,7 +33404,7 @@ const sectionsData = {
       [2,"他成为了俘虏。","tā chéngwéi le fúlǔ.","彼は捕虜になりました。"],
       [3,"他很有福气。","tā hěn yǒu fúqi.","彼はすごく幸運です。"],
       [3,"要享福气。","yào xiǎng fúqi.","幸運を享受しないといけません。"],
-      [4,"他心服口服。","tā xīnfú-kǒufú.","彼は心から納得しています。"],
+      [4,"输给他,我不服气。","shū gěi tā, wǒ bù fúqì.","彼に負けて、納得がいきません。"],
       [4,"他不服气。","tā bù fúqì.","彼は納得していません。"],
       [5,"要注意核辐射。","yào zhùyì hé fúshè.","核放射に注意しないといけません。"],
       [5,"要注意辐射范围。","yào zhùyì fúshè fànwéi.","放射範囲に注意しないといけません。"],
@@ -33398,7 +33414,7 @@ const sectionsData = {
       [7,"这是云服务器。","zhè shì yún fúwùqì.","これはクラウドサーバーです。"],
       [8,"脑海中浮现出来。","nǎohǎi zhōng fúxiàn chūlái.","脳裏に浮かび上がってきました。"],
       [8,"脸上浮现笑容。","liǎn shàng fúxiàn xiàoróng.","顔に笑みが浮かび上がりました。"],
-      [9,"他心浮气躁。","tā xīnfú-qìzào.","彼は心が落ち着かず気が焦っています。"],
+      [9,"年轻人不要太浮躁。","niánqīngrén búyào tài fúzào.","若い人はあまり浮ついてはいけません。"],
       [9,"浮躁不安。","fúzào bù'ān.","落ち着かず不安です。"],
       [10,"这是政治腐败。","zhè shì zhèngzhì fǔbài.","これは政治腐敗です。"],
       [10,"这是腐败分子。","zhè shì fǔbài fènzǐ.","これは腐敗分子です。"],
@@ -33828,7 +33844,7 @@ const sectionsData = {
       [8,"要提前告知。","yào tíqián gàozhī.","事前に知らせないといけません。"],
       [8,"这是告知义务。","zhè shì gàozhī yìwù.","これは告知義務です。"],
       [9,"他向老师告状。","tā xiàng lǎoshī gàozhuàng.","彼は先生に訴え出ます。"],
-      [9,"他打小报告。","tā dǎ xiǎobàogào.","彼は告げ口をします。"],
+      [9,"孩子向老师告状。","háizi xiàng lǎoshī gàozhuàng.","子どもが先生に言いつけました。"],
       [10,"要暂时搁置。","yào zànshí gēzhì.","一時的に置いておかないといけません。"],
       [10,"不要耽搁。","búyào dānge.","遅らせないでください。"],
     ],
@@ -33869,7 +33885,7 @@ const sectionsData = {
       [4,"计划搁浅了。","jìhuà gēqiǎn le.","計画が頓挫しました。"],
       [5,"要歌颂祖国。","yào gēsòng zǔguó.","祖国を賛美しないといけません。"],
       [5,"要歌颂英雄。","yào gēsòng yīngxióng.","英雄を賛美しないといけません。"],
-      [6,"要载歌载舞。","yào zàigē-zàiwǔ.","歌い踊らないといけません。"],
+      [6,"晚会上有很多歌舞表演。","wǎnhuì shang yǒu hěn duō gēwǔ biǎoyǎn.","パーティーでは歌や踊りの出し物がたくさんあります。"],
       [6,"这是歌舞表演。","zhè shì gēwǔ biǎoyǎn.","これは歌舞公演です。"],
       [7,"这是民间歌谣。","zhè shì mínjiān gēyáo.","これは民間の民謡です。"],
       [7,"要传唱歌谣。","yào chuánchàng gēyáo.","民謡を語り継がないといけません。"],
@@ -33959,11 +33975,11 @@ const sectionsData = {
       [2,"要及时跟进。","yào jíshí gēnjìn.","すぐに連携して進めないといけません。"],
       [3,"这个观念根深蒂固。","zhège guānniàn gēnshēn-dìgù.","この観念は根深く固まっています。"],
       [4,"这是问题根源。","zhè shì wèntí gēnyuán.","これは問題の根源です。"],
-      [4,"要追根溯源。","yào zhuīgēn-sùyuán.","根源を追及して遡らないといけません。"],
+      [4,"要找到问题的根源。","yào zhǎodào wèntí de gēnyuán.","問題の根源を見つけなければなりません。"],
       [5,"要根治疾病。","yào gēnzhì jíbìng.","病気を根治しないといけません。"],
       [5,"无法根治。","wúfǎ gēnzhì.","根治することができません。"],
       [6,"农民在耕地。","nóngmín zài gēngdì.","農民は畑を耕しています。"],
-      [6,"要种庄稼。","yào zhòng zhuāngjia.","農作物を植えないといけません。"],
+      [6,"他每天早上去耕田。","tā měitiān zǎoshang qù gēng tián.","彼は毎朝田んぼを耕しに行きます。"],
       [7,"要开垦耕地。","yào kāikěn gēngdì.","耕地を開墾しないといけません。"],
       [7,"要保护耕地。","yào bǎohù gēngdì.","耕地を保護しないといけません。"],
       [8,"要更改计划。","yào gēnggǎi jìhuà.","計画を変更しないといけません。"],
@@ -34063,7 +34079,7 @@ const sectionsData = {
       [7,"要联合攻关。","yào liánhé gōngguān.","連携して難関を突破しないといけません。"],
       [8,"他加入了工会。","tā jiārù le gōnghuì.","彼は労働組合に加入しました。"],
       [8,"他是工会主席。","tā shì gōnghuì zhǔxí.","彼は労働組合主席です。"],
-      [9,"他是能工巧匠。","tā shì nénggōng-qiǎojiàng.","彼は腕利きの職人です。"],
+      [9,"他是一位老工匠。","tā shì yí wèi lǎo gōngjiàng.","彼はベテランの職人です。"],
       [9,"这是工匠精神。","zhè shì gōngjiàng jīngshen.","これは職人精神です。"],
       [10,"他态度恭敬。","tā tàidù gōngjìng.","彼は態度すごくうやうやしいです。"],
       [10,"他恭敬有礼。","tā gōngjìng yǒulǐ.","彼はうやうやしく礼儀正しいです。"],
@@ -34108,7 +34124,7 @@ const sectionsData = {
       [6,"他功力深厚。","tā gōnglì shēnhòu.","彼は力量すごく深厚です。"],
       [6,"这是武术功力。","zhè shì wǔshù gōnglì.","これは武術の力量です。"],
       [7,"这是功利主义。","zhè shì gōnglì zhǔyì.","これは功利主義です。"],
-      [7,"不要急功近利。","búyào jígōng-jìnlì.","目先の利益を急がないでください。"],
+      [7,"他做事太功利了。","tā zuòshì tài gōnglì le.","彼は損得ずくで動きすぎます。"],
       [8,"要注意发动机功率。","yào zhùyì fādòngjī gōnglǜ.","エンジン出力に注意しないといけません。"],
       [8,"要注意功率大小。","yào zhùyì gōnglǜ dàxiǎo.","出力の大小に注意しないといけません。"],
       [9,"要安葬在公墓。","yào ānzàng zài gōngmù.","公営墓地に埋葬しないといけません。"],
@@ -34156,7 +34172,7 @@ const sectionsData = {
       [6,"这是数学公式。","zhè shì shùxué gōngshì.","これは数学公式です。"],
       [6,"要套用公式。","yào tàoyòng gōngshì.","公式を当てはめないといけません。"],
       [7,"要公事公办。","yào gōngshì-gōngbàn.","公務は公に処理しないといけません。"],
-      [7,"要公私分明。","yào gōngsī-fēnmíng.","公私をはっきり分けないといけません。"],
+      [7,"这是公事,不是私事。","zhè shì gōngshì, bú shì sīshì.","これは公務で、私事ではありません。"],
       [8,"要发动攻势。","yào fādòng gōngshì.","攻勢を仕掛けないといけません。"],
       [8,"这是猛烈攻势。","zhè shì měngliè gōngshì.","これは猛烈な攻勢です。"],
       [9,"这是宫廷政变。","zhè shì gōngtíng zhèngbiàn.","これは宮廷政変です。"],
@@ -34395,7 +34411,7 @@ const sectionsData = {
       [6,"他很有骨气。","tā hěn yǒu gǔqì.","彼はすごく気骨があります。"],
       [6,"这是民族骨气。","zhè shì mínzú gǔqì.","これは民族の気骨です。"],
       [7,"谷物丰收了。","gǔwù fēngshōu le.","穀物が豊作になりました。"],
-      [7,"这是五谷杂粮。","zhè shì wǔgǔ zágrāng.","これは五穀雑穀です。"],
+      [7,"这里主要种植谷物。","zhèlǐ zhǔyào zhòngzhí gǔwù.","ここでは主に穀物を栽培しています。"],
       [8,"他腿部骨折了。","tā tuǐbù gǔzhé le.","彼は脚を骨折しました。"],
       [8,"要进行骨折手术。","yào jìnxíng gǔzhé shǒushù.","骨折手術を行わないといけません。"],
       [9,"他明知故犯。","tā míngzhī-gùfàn.","彼は知っていてわざと犯します。"],
@@ -34485,7 +34501,7 @@ const sectionsData = {
       [4,"我在嗑瓜子。","wǒ zài kè guāzǐ.","種をかじっています。"],
       [4,"这是瓜子壳。","zhè shì guāzǐ ké.","これは種の殻です。"],
       [5,"她是寡妇。","tā shì guǎfu.","彼女は未亡人です。"],
-      [5,"她在守寡。","tā zài shǒuguǎ.","彼女は未亡人として過ごしています。"],
+      [5,"她年轻时就成了寡妇。","tā niánqīng shí jiù chéng le guǎfu.","彼女は若くして未亡人になりました。"],
       [6,"工资与业绩挂钩。","gōngzī yǔ yèjì guàgōu.","給料は業績と連動します。"],
       [6,"要与业绩挂钩。","yào yǔ yèjì guàgōu.","業績と連動しないといけません。"],
       [7,"我挂念家人。","wǒ guàniàn jiārén.","家族を気にかけています。"],
@@ -34543,7 +34559,7 @@ const sectionsData = {
       [9,"关节疼痛。","guānjié téngtòng.","関節痛みます。"],
       [9,"这是膝盖关节。","zhè shì xīgài guānjié.","これは膝の関節です。"],
       [10,"这是古代官吏。","zhè shì gǔdài guānlì.","これは古代の官吏です。"],
-      [10,"要惩治贪官污吏。","yào chéngzhì tānguān-wūlì.","汚職官吏を懲らしめないといけません。"],
+      [10,"古代的官吏要参加考试。","gǔdài de guānlì yào cānjiā kǎoshì.","昔の官吏は試験を受けなければなりませんでした。"],
     ],
     dialogues: [
       [1,[["A","他走路怎么样?","tā zǒulù zěnmeyàng?","彼歩き方どう?"],["B","拄着拐杖。","zhǔ zhe guǎizhàng.","杖をついてるよ。"]]],
@@ -34973,7 +34989,7 @@ const sectionsData = {
       [9,"那里有一只海豚。","nàlǐ yǒu yì zhī hǎitún.","あそこにイルカが1匹います。"],
       [9,"这是海豚表演。","zhè shì hǎitún biǎoyǎn.","これはイルカショーです。"],
       [10,"这是海湾地区。","zhè shì hǎiwān dìqū.","これは湾地区です。"],
-      [10,"这是波斯湾。","zhè shì Bōsīwān.","これはペルシャ湾です。"],
+      [10,"海湾里停着很多船。","hǎiwān lǐ tíng zhe hěn duō chuán.","湾にはたくさんの船が停まっています。"],
     ],
     dialogues: [
       [1,[["A","他技术怎么样?","tā jìshù zěnmeyàng?","彼の技術どう?"],["B","过硬。","guòyìng.","確固たるものだよ。"]]],
@@ -35390,7 +35406,7 @@ const sectionsData = {
       [4,"杀出了一匹黑马。","shāchū le yì pǐ hēimǎ.","1頭のダークホースが躍り出ました。"],
       [4,"他是黑马选手。","tā shì hēimǎ xuǎnshǒu.","彼はダークホース選手です。"],
       [5,"要列入黑名单。","yào lièrù hēimíngdān.","ブラックリストに入れないといけません。"],
-      [5,"我把他拉黑了。","wǒ bǎ tā lāhēi le.","彼をブロックしました。"],
+      [5,"他被列入了黑名单。","tā bèi lièrù le hēimíngdān.","彼はブラックリストに載せられました。"],
       [6,"我恨不得马上去。","wǒ hènbude mǎshàng qù.","私は今すぐ行きたくてたまりません。"],
       [6,"恨不得飞过去。","hènbude fēi guòqù.","飛んでいきたくてたまりません。"],
       [7,"他哼了一声。","tā hēng le yì shēng.","彼はふんと言いました。"],
@@ -35955,7 +35971,7 @@ const sectionsData = {
       [2,"他编造谎话。","tā biānzào huǎnghuà.","彼は嘘をでっち上げます。"],
       [3,"他恍然大悟。","tā huǎngrán-dàwù.","彼ははっと悟りました。"],
       [4,"要拆穿谎言。","yào chāichuān huǎngyán.","嘘を見破らないといけません。"],
-      [4,"这是弥天大谎。","zhè shì mítiān dàhuǎng.","これは途方もない大嘘です。"],
+      [4,"这是一个谎言。","zhè shì yí ge huǎngyán.","これは嘘です。"],
       [5,"船在摇晃。","chuán zài yáohuàng.","船が揺れています。"],
       [5,"船身晃动。","chuánshēn huàngdòng.","船体が揺れ動きます。"],
       [6,"他到处晃荡。","tā dàochù huàngdang.","彼はあちこちぶらついています。"],
@@ -36060,7 +36076,7 @@ const sectionsData = {
       [7,"要汇集人才。","yào huìjí réncái.","人材を収集しないといけません。"],
       [8,"人才汇聚。","réncái huìjù.","人材が集結しています。"],
       [8,"要汇聚力量。","yào huìjù lìliang.","力を集結しないといけません。"],
-      [9,"不要行贿受贿。","búyào xínghuì-shòuhuì.","贈収賄をしないでください。"],
+      [9,"他因为贿赂官员被抓了。","tā yīnwèi huìlù guānyuán bèi zhuā le.","彼は役人に賄賂を贈って捕まりました。"],
       [9,"他收受了贿赂。","tā shōushòu le huìlù.","彼は賄賂を受け取りました。"],
       [10,"要约定会面。","yào yuēdìng huìmiàn.","面会を約束しないといけません。"],
       [10,"双方会面了。","shuāngfāng huìmiàn le.","双方が面会しました。"],
@@ -36817,7 +36833,7 @@ const sectionsData = {
       [9,"要安装监控摄像头。","yào ānzhuāng jiānkòng shèxiàngtóu.","監視カメラを設置しないといけません。"],
       [9,"要实时监控。","yào shíshí jiānkòng.","リアルタイムで監視しないといけません。"],
       [10,"要歼灭敌军。","yào jiānmiè díjūn.","敵軍を殲滅しないといけません。"],
-      [10,"要全歼敌人。","yào quánjiān dírén.","敵を全滅させないといけません。"],
+      [10,"敌军被全部歼灭了。","díjūn bèi quánbù jiānmiè le.","敵軍は全滅させられました。"],
     ],
     dialogues: [
       [1,[["A","这是什么部门?","zhè shì shénme bùmén?","これ何の部門?"],["B","监察机关。","jiānchá jīguān.","監察機関だよ。"]]],
@@ -37099,7 +37115,7 @@ const sectionsData = {
       [9,"他捧起奖杯。","tā pěngqǐ jiǎngbēi.","彼はトロフィーを掲げました。"],
       [9,"这是金色奖杯。","zhè shì jīnsè jiǎngbēi.","これは金色のトロフィーです。"],
       [10,"他不讲理。","tā bù jiǎnglǐ.","彼は道理がわかりません。"],
-      [10,"要讲道理。","yào jiǎng dàolǐ.","道理をわきまえないといけません。"],
+      [10,"他是个讲理的人。","tā shì ge jiǎnglǐ de rén.","彼は道理のわかる人です。"],
     ],
     dialogues: [
       [1,[["A","汤里要放什么?","tāng lǐ yào fàng shénme?","スープに何入れるの?"],["B","一块姜。","yí kuài jiāng.","生姜1切れだよ。"]]],
@@ -37758,7 +37774,7 @@ const sectionsData = {
       [8,"惊动了警方。","jīngdòng le jǐngfāng.","警察を驚かせました。"],
       [8,"不要惊动大家。","búyào jīngdòng dàjiā.","みんなを驚かせないでください。"],
       [9,"要注意经度纬度。","yào zhùyì jīngdù wěidù.","経度緯度に注意しないといけません。"],
-      [9,"这是东经。","zhè shì dōngjīng.","これは東経です。"],
+      [9,"这个城市的经度是多少?","zhège chéngshì de jīngdù shì duōshao?","この都市の経度はいくつですか?"],
       [10,"要提高精度。","yào tígāo jīngdù.","精度を向上させないといけません。"],
       [10,"精度不够。","jīngdù búgòu.","精度すごく足りません。"],
     ],
@@ -38970,7 +38986,7 @@ const sectionsData = {
       [2,"味道苦涩。","wèidao kǔsè.","味すごく苦渋です。"],
       [3,"他苦笑一声。","tā kǔxiào yì shēng.","彼は苦笑を1つ漏らします。"],
       [3,"无奈苦笑。","wúnài kǔxiào.","やむなく苦笑します。"],
-      [4,"这是良苦用心。","zhè shì liángkǔ yòngxīn.","これは深い苦心です。"],
+      [4,"他苦心经营了十年。","tā kǔxīn jīngyíng le shí nián.","彼は10年間苦心して経営してきました。"],
       [4,"苦心经营。","kǔxīn jīngyíng.","苦心して経営します。"],
       [5,"库存充足。","kùcún chōngzú.","在庫すごく十分です。"],
       [5,"要清理库存。","yào qīnglǐ kùcún.","在庫を整理しないといけません。"],
@@ -39836,7 +39852,7 @@ const sectionsData = {
       [8,"首次亮相。","shǒucì liàngxiàng.","初のお披露目です。"],
       [9,"字迹潦草。","zìjì liáocǎo.","筆跡すごく乱雑です。"],
       [9,"工作潦草。","gōngzuò liáocǎo.","仕事すごく乱雑です。"],
-      [10,"这是治疗方法。","zhè shì zhìliáo fāngfǎ.","これは治療方法です。"],
+      [10,"这是一种新的疗法。","zhè shì yì zhǒng xīn de liáofǎ.","これは新しい療法です。"],
       [10,"这是物理疗法。","zhè shì wùlǐ liáofǎ.","これは物理療法です。"],
     ],
     dialogues: [
@@ -40165,7 +40181,7 @@ const sectionsData = {
       [5,"资金流转。","zījīn liúzhuǎn.","資金が流転します。"],
       [5,"命运流转。","mìngyùn liúzhuǎn.","運命が流転します。"],
       [6,"这是一棵柳树。","zhè shì yì kē liǔshù.","これは1本の柳の木です。"],
-      [6,"这是垂柳。","zhè shì chuíliǔ.","これはシダレヤナギです。"],
+      [6,"河边有很多柳树。","hébiān yǒu hěn duō liǔshù.","川辺には柳の木がたくさんあります。"],
       [7,"要去遛狗。","yào qù liù gǒu.","犬の散歩に行かないといけません。"],
       [7,"要去遛弯儿。","yào qù liùwānr.","ぶらぶら散歩に行かないといけません。"],
       [8,"他耳聋了。","tā ěrlóng le.","彼は耳が聞こえなくなりました。"],
@@ -40542,7 +40558,7 @@ const sectionsData = {
       [4,"这是国际漫游。","zhè shì guójì mànyóu.","これは国際ローミングです。"],
       [5,"忙活半天。","mánghuo bàntiān.","半日忙しく働きます。"],
       [5,"忙活家务。","mánghuo jiāwù.","家事を忙しくします。"],
-      [6,"手忙脚乱。","shǒumáng-jiǎoluàn.","手も足も慌ただしいです。"],
+      [6,"早上总是很忙乱。","zǎoshang zǒngshì hěn mángluàn.","朝はいつもバタバタしています。"],
       [6,"忙乱不堪。","mángluàn bùkān.","すごく慌ただしいです。"],
       [7,"茫茫大海。","mángmáng dàhǎi.","果てしない大海です。"],
       [7,"白雪茫茫。","báixuě mángmáng.","白雪すごく果てしないです。"],
@@ -40633,7 +40649,7 @@ const sectionsData = {
       [2,"他没完没了地说。","tā méiwán-méiliǎo de shuō.","彼は果てしなく話し続けます。"],
       [3,"真没辙。","zhēn méizhé.","本当に打つ手がありません。"],
       [3,"拿他没辙。","ná tā méizhé.","彼にはどうしようもありません。"],
-      [4,"说不准儿。","shuōbùzhǔnr.","断定できません。"],
+      [4,"明天没准儿会下雨。","míngtiān méizhǔnr huì xià yǔ.","明日はひょっとすると雨が降るかもしれません。"],
       [4,"没准儿会来。","méizhǔnr huì lái.","来るかもしれません(断定できません)。"],
       [5,"这是传统美德。","zhè shì chuántǒng měidé.","これは伝統的な美徳です。"],
       [5,"要发扬美德。","yào fāyáng měidé.","美徳を発揚しないといけません。"],
@@ -41210,7 +41226,7 @@ const sectionsData = {
       [7,"这是牡丹亭。","zhè shì Mǔdāntíng.","これは牡丹亭です。"],
       [8,"他竖起拇指。","tā shùqǐ mǔzhǐ.","彼は親指を立てました。"],
       [8,"这是拇指印。","zhè shì mǔzhǐyìn.","これは拇印です。"],
-      [9,"这是祖坟。","zhè shì zǔfén.","これは先祖の墓です。"],
+      [9,"山上有一座古墓。","shān shang yǒu yí zuò gǔmù.","山の上に古い墓があります。"],
       [9,"要去扫墓。","yào qù sǎomù.","墓参りに行かないといけません。"],
       [10,"这是一幕戏。","zhè shì yí mù xì.","これは1幕の劇です。"],
       [10,"拉开序幕。","lākāi xùmù.","序幕を開きます。"],
@@ -41352,7 +41368,7 @@ const sectionsData = {
       [9,"这是一个南瓜。","zhè shì yí ge nánguā.","これは1つのカボチャです。"],
       [9,"这是南瓜汤。","zhè shì nánguātāng.","これはカボチャスープです。"],
       [10,"难怪如此。","nánguài rúcǐ.","道理でこうなるわけです。"],
-      [10,"怪不得他生气。","guàibude tā shēngqì.","道理で彼が怒るわけです。"],
+      [10,"难怪他生气了。","nánguài tā shēngqì le.","道理で彼が怒ったわけです。"],
     ],
     dialogues: [
       [1,[["A","你要吃什么?","nǐ yào chī shénme?","何食べたい?"],["B","奶酪。","nǎilào.","チーズだよ。"]]],
@@ -43767,7 +43783,7 @@ const sectionsData = {
       [7,"通过认证。","tōngguò rènzhèng.","認証を通過します。"],
       [8,"任职期间。","rènzhí qījiān.","就任期間に。"],
       [8,"要在职任职。","yào zàizhí rènzhí.","在職して就任しないといけません。"],
-      [9,"任重而道远。","rènzhòng ér dàoyuǎn.","責任重大で道は遠いです。"],
+      [9,"我们的任务任重道远。","wǒmen de rènwu rènzhòng-dàoyuǎn.","私たちの任務は責任重大で、道のりは長いです。"],
       [10,"要安排日程。","yào ānpái rìchéng.","日程を手配しないといけません。"],
       [10,"日程紧张。","rìchéng jǐnzhāng.","日程すごくタイトです。"],
     ],
@@ -44274,11 +44290,11 @@ const sectionsData = {
       [1,"要持证上岗。","yào chízhèng shànggǎng.","証明書を持って仕事に就かないといけません。"],
       [1,"要重新上岗。","yào chóngxīn shànggǎng.","改めて仕事に就かないといけません。"],
       [2,"容易上火。","róngyì shànghuǒ.","のぼせやすいです。"],
-      [2,"要去火。","yào qùhuǒ.","のぼせを取らないといけません。"],
+      [2,"吃太多辣的容易上火。","chī tài duō là de róngyì shànghuǒ.","辛いものを食べすぎるとのぼせやすいです。"],
       [3,"城市上空。","chéngshì shàngkōng.","都市の上空です。"],
       [3,"飞机上空飞行。","fēijī shàngkōng fēixíng.","飛行機が上空を飛行します。"],
       [4,"尚且如此。","shàngqiě rúcǐ.","なおさらこうです。"],
-      [4,"更何况。","gèng hékuàng.","まして。"],
+      [4,"大人尚且做不到,何况孩子。","dàrén shàngqiě zuò bu dào, hékuàng háizi.","大人でさえできないのに、まして子どもはなおさらです。"],
       [5,"正式上任。","zhèngshì shàngrèn.","正式に着任します。"],
       [5,"上任伊始。","shàngrèn yīshǐ.","着任した当初。"],
       [6,"这是顶头上司。","zhè shì dǐngtóu shàngsi.","これは直属の上司です。"],
@@ -45663,7 +45679,7 @@ const sectionsData = {
       [4,"秋高气爽。","qiūgāo-qìshuǎng.","秋空高く気すごく爽やかです。"],
       [4,"心情爽。","xīnqíng shuǎng.","気分すごく爽快です。"],
       [5,"性格爽快。","xìnggé shuǎngkuai.","性格すごく爽快です。"],
-      [5,"痛快淋漓。","tòngkuài-línlí.","痛快すごくすっきりしています。"],
+      [5,"他答应得很爽快。","tā dāying de hěn shuǎngkuai.","彼はあっさり引き受けてくれました。"],
       [6,"这是水产养殖。","zhè shì shuǐchǎn yǎngzhí.","これは水産養殖です。"],
       [6,"这是水产品。","zhè shì shuǐchǎnpǐn.","これは水産品です。"],
       [7,"水滴石穿,金石为开。","shuǐdī-shíchuān, jīnshí wéi kāi.","点滴石を穿ち、金石も開けます。"],
@@ -48312,7 +48328,7 @@ const sectionsData = {
       [7,"昔日辉煌。","xīrì huīhuáng.","昔日の輝きです。"],
       [7,"昔日情景。","xīrì qíngjǐng.","昔日の光景です。"],
       [8,"资源稀少。","zīyuán xīshǎo.","資源すごく少ないです。"],
-      [8,"物以稀为贵。","wù yǐ xī wéi guì.","物は稀なほど貴重です。"],
+      [8,"这里人口稀少。","zhèlǐ rénkǒu xīshǎo.","ここは人口がまばらです。"],
       [9,"英勇牺牲。","yīngyǒng xīshēng.","勇敢に犠牲になりました。"],
       [9,"牺牲自己。","xīshēng zìjǐ.","自分を犠牲にします。"],
       [10,"嬉笑打闹。","xīxiào dǎnào.","ふざけて笑い戯れます。"],
@@ -50067,7 +50083,7 @@ const sectionsData = {
       [8,"消防演练。","xiāofáng yǎnliàn.","消防演習です。"],
       [8,"实战演练。","shízhàn yǎnliàn.","実戦演習です。"],
       [9,"使眼色。","shǐ yǎnsè.","目配せします。"],
-      [9,"察言观色。","cháyán-guānsè.","顔色を窺います。"],
+      [9,"他给我使了个眼色。","tā gěi wǒ shǐ le ge yǎnsè.","彼は私に目配せしました。"],
       [10,"眼神犀利。","yǎnshén xīlì.","眼差しすごく鋭いです。"],
       [10,"温柔眼神。","wēnróu yǎnshén.","優しい眼差しです。"],
     ],
@@ -50212,7 +50228,7 @@ const sectionsData = {
       [8,"样品展示。","yàngpǐn zhǎnshì.","見本品の展示です。"],
       [9,"要邀请。","yào yāoqǐng.","招待しないといけません。"],
       [9,"要邀约。","yào yāoyuē.","誘わないといけません。"],
-      [10,"妖魔鬼怪。","yāomó-guǐguài.","妖怪変化です。"],
+      [10,"故事里有一个妖怪。","gùshi lǐ yǒu yí ge yāoguài.","物語には妖怪が出てきます。"],
       [10,"妖怪出没。","yāoguài chūmò.","妖怪が出没します。"],
     ],
     dialogues: [
@@ -50796,7 +50812,7 @@ const sectionsData = {
       [4,"患抑郁症。","huàn yìyùzhèng.","鬱病を患います。"],
       [4,"这是抑郁症患者。","zhè shì yìyùzhèng huànzhě.","これは鬱病患者です。"],
       [5,"一早出门。","yìzǎo chūmén.","早朝に出かけます。"],
-      [5,"一大早。","yí dàzǎo.","朝早くに。"],
+      [5,"他一早就出门了。","tā yìzǎo jiù chūmén le.","彼は朝早く出かけました。"],
       [6,"一针见血地指出。","yìzhēn-jiànxiě de zhǐchū.","鋭く核心を突いて指摘します。"],
       [7,"意志坚定。","yìzhì jiāndìng.","意志すごく堅固です。"],
       [7,"钢铁意志。","gāngtiě yìzhì.","鋼鉄の意志です。"],
@@ -51589,7 +51605,7 @@ const sectionsData = {
       [3,"要拜见岳母。","yào bàijiàn yuèmǔ.","義母に挨拶しないといけません。"],
       [3,"要孝敬岳母。","yào xiàojìng yuèmǔ.","義母に孝行しないといけません。"],
       [4,"要看乐谱。","yào kàn yuèpǔ.","楽譜を見ないといけません。"],
-      [4,"这是五线谱。","zhè shì wǔxiànpǔ.","これは五線譜です。"],
+      [4,"他看着乐谱弹钢琴。","tā kàn zhe yuèpǔ tán gāngqín.","彼は楽譜を見ながらピアノを弾きます。"],
       [5,"忙得晕头转向。","máng de yūntóu-zhuànxiàng.","忙しくて頭が混乱します。"],
       [6,"陨石坠落。","yǔnshí zhuìluò.","隕石が落下します。"],
       [6,"发现陨石。","fāxiàn yǔnshí.","隕石を発見します。"],
@@ -52167,7 +52183,7 @@ const sectionsData = {
       [8,"这是好兆头。","zhè shì hǎo zhàotou.","これは良い兆しです。"],
       [8,"这是不祥兆头。","zhè shì bùxiáng zhàotou.","これは不吉な兆しです。"],
       [9,"要照样进行。","yào zhàoyàng jìnxíng.","いつも通りに進めないといけません。"],
-      [9,"要照葫芦画瓢。","yào zhào húlu huà piáo.","見よう見まねで真似ないといけません。"],
+      [9,"下雨了,他照样去跑步。","xià yǔ le, tā zhàoyàng qù pǎobù.","雨が降っても、彼はいつも通り走りに行きます。"],
       [10,"阳光照耀。","yángguāng zhàoyào.","日光が照らします。"],
       [10,"光辉照耀。","guānghuī zhàoyào.","光輝が照らします。"],
     ],
@@ -53500,7 +53516,7 @@ const sectionsData = {
       [5,"忠实追随。","zhōngshí zhuīsuí.","忠実に追随します。"],
       [6,"这是追尾事故。","zhè shì zhuīwěi shìgù.","これは追突事故です。"],
       [6,"发生追尾。","fāshēng zhuīwěi.","追突が発生します。"],
-      [7,"穷追不舍。","qióngzhuī-bùshě.","徹底的に追いかけて逃しません。"],
+      [7,"记者一直追问这个问题。","jìzhě yìzhí zhuīwèn zhège wèntí.","記者はこの問題をずっと問いただしました。"],
       [7,"连连追问。","liánlián zhuīwèn.","繰り返し問いただします。"],
       [8,"要追逐梦想。","yào zhuīzhú mèngxiǎng.","夢を追い求めないといけません。"],
       [8,"相互追逐。","xiānghù zhuīzhú.","互いに追いかけ合います。"],
@@ -53647,7 +53663,7 @@ const sectionsData = {
       [6,"要认证资质。","yào rènzhèng zīzhì.","素質を認証しないといけません。"],
       [7,"要资助贫困生。","yào zīzhù pínkùnshēng.","貧困学生を援助しないといけません。"],
       [7,"这是资助计划。","zhè shì zīzhù jìhuà.","これは援助計画です。"],
-      [8,"这是种子。","zhè shì zhǒngzi.","これは種子です。"],
+      [8,"西瓜籽可以吃吗?","xīguā zǐ kěyǐ chī ma?","スイカの種は食べられますか?"],
       [8,"这是西瓜籽。","zhè shì xīguāzǐ.","これはスイカの種です。"],
       [9,"这是一颗子弹。","zhè shì yì kē zǐdàn.","これは1発の銃弾です。"],
       [9,"子弹射出。","zǐdàn shèchū.","銃弾が発射されます。"],
@@ -53970,7 +53986,7 @@ const sectionsData = {
       [5,"要组装电脑。","yào zǔzhuāng diànnǎo.","パソコンを組み立てないといけません。"],
       [5,"要组装家具。","yào zǔzhuāng jiājù.","家具を組み立てないといけません。"],
       [6,"祖宗传下来。","zǔzong chuán xiàlái.","先祖から伝わってきました。"],
-      [6,"列祖列宗。","lièzǔ-lièzōng.","代々の先祖です。"],
+      [6,"这是祖宗留下来的房子。","zhè shì zǔzong liú xiàlái de fángzi.","これは先祖が残した家です。"],
       [7,"他爱钻空子。","tā ài zuān kòngzi.","彼は抜け道を悪用するのが好きです。"],
       [8,"刻苦钻研。","kèkǔ zuānyán.","苦労して研究に打ち込みます。"],
       [8,"钻研业务。","zuānyán yèwù.","業務の研究に打ち込みます。"],
@@ -54404,6 +54420,54 @@ document.querySelectorAll('.speed-btn').forEach(b=>{
   });
 });
 
+/* ===================== 単語カードの例文 ===================== */
+// 表示用の単語(公式リストの同形異義語の番号「调1」などを外す)
+function dispCn(cn){ return String(cn).replace(/\d+$/,''); }
+function escHTML(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+// その単語の例文(単語そのものを含む文を先に)
+function cardExampleList(w){
+  const d = sectionsData[w.section];
+  if(!d || !d.examples) return [];
+  const disp = dispCn(w.cn);
+  return d.examples.filter(x=>x[0]===w.no).slice()
+    .sort((a,b)=> (b[1].includes(disp)?1:0) - (a[1].includes(disp)?1:0));
+}
+function cardExampleInner(w, ex){
+  const disp = escHTML(dispCn(w.cn));
+  const cnHTML = escHTML(ex[1]).split(disp).join(`<b class="ex-hl">${disp}</b>`);
+  return `<div class="card-ex-line"><span class="card-ex-cn">${cnHTML}</span><button class="speak-btn card-ex-speak" data-text="${escHTML(ex[1])}" aria-label="例文を聞く">▶</button></div>
+    <div class="card-ex-py">${escHTML(ex[2])}</div>
+    <div class="card-ex-jp" hidden>${escHTML(ex[3])}</div>`;
+}
+function cardExampleHTML(w){
+  const list = cardExampleList(w);
+  if(!list.length) return '';
+  return `<div class="card-ex" data-idx="0" data-sid="${w.section}" data-no="${w.no}" data-cn="${escHTML(w.cn)}">
+    <div class="card-ex-main">${cardExampleInner(w, list[0])}</div>
+    <div class="card-ex-actions"><button type="button" class="card-ex-btn card-ex-jp-btn">訳を見る</button>${list.length > 1 ? '<button type="button" class="card-ex-btn card-ex-swap">別の例文</button>' : ''}</div>
+  </div>`;
+}
+// 「訳を見る/隠す」「別の例文」:カードのタップ(めくり)やスワイプとは独立して動かす
+document.addEventListener('click', (e)=>{
+  const b = e.target.closest('.card-ex-btn');
+  if(!b) return;
+  e.stopPropagation();
+  const box = b.closest('.card-ex');
+  if(b.classList.contains('card-ex-jp-btn')){
+    const jp = box.querySelector('.card-ex-jp');
+    const show = jp.hidden;
+    jp.hidden = !show;
+    b.textContent = show ? '訳を隠す' : '訳を見る';
+  } else {
+    const w = { section:Number(box.dataset.sid), no:Number(box.dataset.no), cn:box.dataset.cn };
+    const list = cardExampleList(w);
+    const idx = (Number(box.dataset.idx) + 1) % list.length;
+    box.dataset.idx = idx;
+    box.querySelector('.card-ex-main').innerHTML = cardExampleInner(w, list[idx]);
+    box.querySelector('.card-ex-jp-btn').textContent = '訳を見る';
+  }
+}, true);
+
 /* ===================== 汎用スワイプデッキ ===================== */
 function createDeck(opts){
   const { stageEl, countEl, fillEl, subEl, items, richBack, autoSpeak, onCommit, onComplete, emptyMessage, direct, progressive } = opts;
@@ -54412,8 +54476,10 @@ function createDeck(opts){
   let known = new Set();
 
   function bodyHTML(w, showAnswer){
+    const disp = dispCn(w.cn);
+    const chars = [...disp];
     const meaningHTML = richBack
-      ? `<div class="meaning">${w.meaning}</div><dl>
+      ? `<div class="meaning">${w.meaning}</div>${cardExampleHTML(w)}<dl>
           <div class="row"><dt>品詞:</dt><dd>${w.pos}</dd></div>
           <div class="row"><dt>使用場面:</dt><dd>${w.scene}</dd></div>
           <div class="row"><dt>よく一緒に:</dt><dd>${w.collocate}</dd></div>
@@ -54423,10 +54489,10 @@ function createDeck(opts){
     return `
       <div class="deck-body" style="${direct ? 'cursor:default;' : ''}">
         ${w.missInfo ? `<div class="deck-src" style="color:var(--seal);">${w.missInfo}</div>` : (w.section ? `<div class="deck-src">第${w.section}課</div>` : '')}
-        <div class="deck-tianzige"><span>${w.cn.slice(0,1)}</span></div>
-        <div class="deck-hanzi">${w.cn}</div>
+        <div class="tzg-row tzg-n${Math.min(chars.length,4)}">${chars.map(c=>`<div class="deck-tianzige"><span>${c}</span></div>`).join('')}</div>
+        <div class="deck-hanzi">${disp}</div>
         <div class="deck-py">${w.py}</div>
-        <button class="speak-btn deck-speak" data-text="${w.cn}" aria-label="発音を聞く">▶</button>
+        <button class="speak-btn deck-speak" data-text="${disp}" aria-label="発音を聞く">▶</button>
         ${(!direct || showAnswer) ? `<div class="deck-meaning-area">${meaningHTML}</div>` : ''}
       </div>`;
   }
@@ -54501,14 +54567,14 @@ function createDeck(opts){
       stageEl.appendChild(card);
 
       const body = card.querySelector('.deck-body');
-      const tianzigeEl = card.querySelector('.deck-tianzige span');
+      const tianzigeEls = card.querySelectorAll('.deck-tianzige span');
       const hanziEl = card.querySelector('.deck-hanzi');
       const pyEl = card.querySelector('.deck-py');
       const meaningEl = card.querySelector('.deck-meaning-area');
       const hintEl = card.querySelector('.prog-hint');
       const footer = card.querySelector('.deck-footer');
 
-      tianzigeEl.style.visibility = 'hidden';
+      tianzigeEls.forEach(el=> el.style.visibility = 'hidden');
       hanziEl.style.visibility = 'hidden';
       pyEl.style.visibility = 'hidden';
       meaningEl.style.display = 'none';
@@ -54518,7 +54584,7 @@ function createDeck(opts){
       function advance(){
         if(card.dataset.pstage === 'audio'){
           card.dataset.pstage = 'hanzi';
-          tianzigeEl.style.visibility = 'visible';
+          tianzigeEls.forEach(el=> el.style.visibility = 'visible');
           hanziEl.style.visibility = 'visible';
           pyEl.style.visibility = 'visible';
           hintEl.textContent = 'タップして意味を確認';
@@ -54542,7 +54608,7 @@ function createDeck(opts){
       let startX=0, startY=0, dx=0, dragging=false;
       card.style.touchAction = 'pan-y';
       card.addEventListener('pointerdown', (e)=>{
-        if(!dragEnabled || e.target.closest('.speak-btn') || e.target.closest('.deck-foot-btn')) return;
+        if(!dragEnabled || e.target.closest('.speak-btn') || e.target.closest('.deck-foot-btn') || e.target.closest('.card-ex-btn')) return;
         dragging = true; startX = e.clientX; startY = e.clientY; dx = 0;
         card.setPointerCapture(e.pointerId); card.style.transition = 'none';
         card.style.touchAction = 'none'; // ドラッグ中はページの縦スクロールと競合させない(揺れ・伸び防止)
